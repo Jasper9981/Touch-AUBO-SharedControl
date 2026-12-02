@@ -1,0 +1,62 @@
+<launch>
+  <arg name="master" default="touch"/>
+  <arg name="rviz" default="true"/>
+  <arg name="clutch_button" default="1"/>
+  <arg name="control_mode" default="servo" doc="servo (continuous) or segmented (legacy)"/>
+  <!-- 只复用 AUBO 模型资源，不启动实机网络驱动。 -->
+  <param name="robot_description" command="$(find xacro)/xacro $(find aubo_gazebo)/urdf/aubo_i5.xacro"/>
+  <param name="robot_description_semantic" textfile="$(find touch_aubo_teleop)/config/aubo_i5.srdf"/>
+  <rosparam ns="robot_description_kinematics">
+    manipulator_i5:
+      kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+      kinematics_solver_search_resolution: 0.005
+      kinematics_solver_timeout: 0.05
+  </rosparam>
+  <!-- 提供模型、规划场景与旧模式轨迹执行服务；连续模式使用本地碰撞检查。 -->
+  <node pkg="moveit_ros_move_group" type="move_group" name="move_group" output="screen">
+    <param name="planning_plugin" value="ompl_interface/OMPLPlanner"/>
+    <param name="moveit_controller_manager" value="moveit_fake_controller_manager/MoveItFakeControllerManager"/>
+    <param name="allow_trajectory_execution" value="true"/>
+    <param name="moveit_manage_controllers" value="true"/>
+    <rosparam>
+      controller_list:
+        - name: fake_manipulator_i5_controller
+          type: interpolate
+          joints: [shoulder_joint, upperArm_joint, foreArm_joint, wrist1_joint, wrist2_joint, wrist3_joint]
+      initial:
+        - group: manipulator_i5
+          pose: home
+    </rosparam>
+    <param name="planning_scene_monitor/publish_planning_scene" value="true"/>
+    <param name="planning_scene_monitor/publish_state_updates" value="true"/>
+    <param name="planning_scene_monitor/publish_geometry_updates" value="true"/>
+  </node>
+  <!-- 旧分段模式转发 fake controller 的状态；连续模式禁用它，避免覆盖伺服状态。 -->
+  <node if="$(eval arg('control_mode') == 'segmented')" pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher">
+    <rosparam param="source_list">[/move_group/fake_controller_joint_states]</rosparam>
+    <param name="rate" value="50"/>
+  </node>
+  <!-- 依据唯一的 /joint_states 状态源更新 TF，供 RViz 的实时模型显示。 -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" value="100"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz" args="-d $(find touch_aubo_teleop)/config/teleop.rviz"/>
+  <!-- 两种控制模式互斥，默认 servo；指定 control_mode:=segmented 可对比旧效果。 -->
+  <include if="$(eval arg('control_mode') == 'segmented')" file="$(find touch_aubo_teleop)/launch/teleop.launch">
+    <arg name="master" value="$(arg master)"/>
+    <arg name="backend" value="moveit_sim"/>
+    <arg name="clutch_button" value="$(arg clutch_button)"/>
+  </include>
+  <group if="$(eval arg('control_mode') == 'servo')">
+    <!-- master:=touch 使用真实主手，master:=mock 使用模拟输入，两者互斥。 -->
+    <node if="$(eval arg('master') == 'touch')" pkg="touch_aubo_teleop" type="touch_master" name="touch_master" output="screen" required="true">
+      <param name="clutch_button" value="$(arg clutch_button)"/>
+    </node>
+    <node if="$(eval arg('master') == 'mock')" pkg="touch_aubo_teleop" type="mock_master.py" name="mock_master" output="screen"/>
+    <!-- 连续控制器读取同一配置；simulation_only 是显式的仿真模式校验。 -->
+    <node pkg="touch_aubo_teleop" type="sim_servo" name="sim_servo" output="screen" required="true">
+      <rosparam command="load" file="$(find touch_aubo_teleop)/config/teleop.yaml"/>
+      <param name="simulation_only" value="true"/>
+    </node>
+  </group>
+</launch>

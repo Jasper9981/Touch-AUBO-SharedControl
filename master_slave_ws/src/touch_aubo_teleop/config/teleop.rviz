@@ -1,0 +1,57 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Alpha: 0.4
+      Reference Frame: world
+    - Class: rviz/RobotModel
+      Name: Live AUBO
+      Enabled: true
+      Robot Description: robot_description
+      TF Prefix: ""
+      Alpha: 1
+      Visual Enabled: true
+      Collision Enabled: false
+      Update Interval: 0
+    - Class: rviz/Axes
+      Name: Tool actual axes
+      Enabled: true
+      Reference Frame: wrist3_Link
+      Length: 0.12
+      Radius: 0.008
+    - Class: rviz/Pose
+      Name: Target pose
+      Enabled: true
+      Topic: /teleop/target
+      Shape: Axes
+      Axes Length: 0.08
+      Axes Radius: 0.003
+  Enabled: true
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 60
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 1.6
+      Focal Point: {X: 0.2, Y: 0.0, Z: 0.4}
+      Pitch: 0.4
+      Yaw: 0.7
+      Target Frame: world
+Window Geometry:
+  Width: 1280
+  Height: 800

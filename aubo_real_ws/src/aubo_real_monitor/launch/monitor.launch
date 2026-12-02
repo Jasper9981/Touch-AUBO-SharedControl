@@ -1,0 +1,14 @@
+<launch>
+  <arg name="robot_ip" default="192.168.10.2"/>
+  <arg name="rviz" default="true"/>
+  <!-- 当前以 AUBO-i5 模型显示真机读数；不加载 fake 状态或预设 home 位姿。 -->
+  <param name="robot_description" command="$(find xacro)/xacro $(find aubo_gazebo)/urdf/aubo_i5.xacro"/>
+  <node pkg="aubo_real_monitor" type="aubo_readonly" name="aubo_readonly" cwd="node" output="screen" required="true">
+    <param name="robot_ip" value="$(arg robot_ip)"/>
+    <param name="robot_port" value="8899"/>
+  </node>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="real_robot_state_publisher">
+    <remap from="joint_states" to="/aubo_real/joint_states"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="real_rviz" args="-d $(find aubo_real_monitor)/config/real_monitor.rviz"/>
+</launch>

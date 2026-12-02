@@ -1,0 +1,10 @@
+# 连续真机模式；与原已验证分段配置分开，便于回退对比。
+scale: 1.0                  # 主手 1 cm 对应从端目标 1 cm（原来为 0.5 cm）
+radius: 0.1                 # 单次按键会话目标半径 10 cm（原来为 5 cm）
+input_timeout: 0.2
+joint_speed: 0.08           # 延续已验证的关节速度上限 rad/s
+joint_acceleration: 0.15    # 延续已验证的关节加速度上限 rad/s²
+max_cartesian_speed: 0.05   # 微分控制的末端线速度指令上限 m/s
+position_gain: 6.0
+filter_time_constant: 0.06  # 目标滤波时间常数，单位秒
+damping: 0.03

@@ -1,0 +1,38 @@
+<launch>
+  <arg name="robot_ip" default="192.168.10.2"/>
+  <arg name="rviz" default="true"/>
+  <arg name="motion_enabled" default="false"/>
+  <arg name="clutch_button" default="1"/>
+  <arg name="control_mode" default="continuous" doc="continuous or segmented"/>
+  <param name="robot_description" command="$(find xacro)/xacro $(find aubo_gazebo)/urdf/aubo_i5.xacro"/>
+  <param name="robot_description_semantic" textfile="$(find aubo_real_monitor)/config/aubo_i5.srdf"/>
+  <rosparam ns="robot_description_kinematics">
+    manipulator_i5:
+      kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+      kinematics_solver_search_resolution: 0.005
+      kinematics_solver_timeout: 0.02
+  </rosparam>
+  <!-- 同一 Touch 设备只能由一个采集程序打开，运行真机跟随前退出原主手仿真进程。 -->
+  <node pkg="touch_aubo_teleop" type="touch_master" name="real_touch_master" output="screen" required="true">
+    <param name="clutch_button" value="$(arg clutch_button)"/>
+    <remap from="/teleop/master" to="/aubo_real/master"/>
+  </node>
+  <!-- SDK 固定读取 ./config；工作目录必须为已配套放置配置的可执行文件目录。 -->
+  <node if="$(eval arg('control_mode') == 'segmented')" pkg="aubo_real_monitor" type="aubo_real_follow" name="aubo_real_follow" cwd="node" output="screen" required="true">
+    <rosparam command="load" file="$(find aubo_real_monitor)/config/real_follow.yaml"/>
+    <param name="robot_ip" value="$(arg robot_ip)"/>
+    <param name="robot_port" value="8899"/>
+    <param name="motion_enabled" value="$(arg motion_enabled)"/>
+  </node>
+  <node if="$(eval arg('control_mode') == 'continuous')" pkg="aubo_real_monitor" type="aubo_real_servo" name="aubo_real_follow" cwd="node" output="screen" required="true">
+    <rosparam command="load" file="$(find aubo_real_monitor)/config/real_servo.yaml"/>
+    <param name="robot_ip" value="$(arg robot_ip)"/>
+    <param name="robot_port" value="8899"/>
+    <param name="motion_enabled" value="$(arg motion_enabled)"/>
+  </node>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="real_robot_state_publisher">
+    <remap from="joint_states" to="/aubo_real/joint_states"/>
+    <param name="publish_frequency" value="100"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="real_rviz" args="-d $(find aubo_real_monitor)/config/real_follow.rviz"/>
+</launch>

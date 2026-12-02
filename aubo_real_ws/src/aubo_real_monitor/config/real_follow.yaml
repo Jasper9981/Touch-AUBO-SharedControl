@@ -1,0 +1,7 @@
+# 真机首次联调专用，不读取或修改原仿真的高速配置。
+scale: 0.5
+radius: 0.05             # 每次按键会话目标半径 5 cm
+step: 0.003              # 每次关节运动对应的末端目标步长最多 3 mm
+input_timeout: 0.2      # 主手输入超时（秒）
+joint_speed: 0.08       # SDK 关节速度上限 rad/s，约 4.6 度/秒
+joint_acceleration: 0.15 # SDK 关节加速度上限 rad/s²
