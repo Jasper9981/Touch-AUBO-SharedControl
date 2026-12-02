@@ -1,0 +1,31 @@
+# Catkin 构建及运行产物
+**/build/
+**/devel/
+**/install/
+**/log/
+**/logs/
+**/logfiles/
+**/runtime/
+**/__pycache__/
+*.py[cod]
+*.log
+*.bag
+*.bag.active
+*.so
+*.so.*
+*.a
+*.o
+core
+core.*
+
+# 本地环境、凭据与编辑器缓存
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+**/.vscode/
+**/.idea/
+*.swp
+*~
