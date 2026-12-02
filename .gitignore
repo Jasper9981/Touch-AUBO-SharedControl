@@ -29,3 +29,8 @@ credentials*
 **/.idea/
 *.swp
 *~
+
+# Per-machine paths and SDK configuration
+/config/local.env
+/src/CMakeLists.txt
+/catkin_generated/

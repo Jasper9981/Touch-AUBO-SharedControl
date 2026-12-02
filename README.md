@@ -1,79 +1,66 @@
-# Touch–AUBO 主从控制：仿真从臂与真机从臂
+# Touch–AUBO Teleoperation
 
-本仓库存放两个已由用户实际验证跟随效果的项目，主端均使用真实 Touch。两种从端独立启动、独立配置；不包含深度强化学习共享控制实验工程。
+真实 Touch 主手控制 AUBO-i5 的 ROS Noetic 工程，支持仿真从臂与真机从臂。两个运行模式已由用户验证跟随效果；本仓库不包含深度强化学习共享控制实验。
 
-| 项目 | 主端 | 从端 | 说明 |
-| --- | --- | --- | --- |
-| [master_slave_ws](master_slave_ws/README.md) | Touch 实机 | AUBO-i5 运动学仿真 | 连续位置跟随，RViz 显示，固定末端姿态 |
-| [aubo_real_ws](aubo_real_ws/README.md) | Touch 实机 | AUBO 真机 | 连续 TCP–CAN 跟随，默认预览；保留旧分段模式 |
+## 工程结构
 
-## 一、真实主手 → 仿真从臂
-
-```bash
-/home/lu/master_slave_ws/start_sim.sh
+```text
+src/
+  touch_aubo_teleop/   # Touch 采集、消息、位置映射、连续运动学仿真
+  aubo_real_monitor/   # SDK 只读监视、目标预览、连续/分段真机跟随
+scripts/              # 构建、启动、诊断与离线检查
+config/               # 本机路径配置模板（local.env 不入库）
+docs/                 # 安装、接口、运行与验证说明
+.github/workflows/    # 无硬件基础检查
 ```
 
-先松开使能键，再按住 Touch 按键 1 移动。主端相对位置映射为从端位置，末端保持会话开始时的姿态。ROS master 为 `11311`。
+配置分别在两个包的 `config/`，launch 在各包的 `launch/`，测试在各包的 `test/`。SDK、机器人网格、构建产物和日志不入库。仓库可放在任意目录；原来的两个已验证工作空间不依赖本仓库重构，不需迁移。
 
-## 二、真实主手 → 真实从臂
+## 环境与构建
 
-当前控制柜地址为 `192.168.10.2:8899`。先检查有线网卡路由和网络，再启动默认预览：
-
-```bash
-/home/lu/aubo_real_ws/check_connection.sh
-/home/lu/aubo_real_ws/start_follow.sh
-```
-
-默认 `motion_enabled=false`，只显示真实反馈与映射目标。退出预览后，显式开启运动：
+使用 Ubuntu 20.04、ROS Noetic、MoveIt、AUBO 模型资源；真实主手还需安装 OpenHaptics，真机从臂还需安装厂商 SDK。
 
 ```bash
-/home/lu/aubo_real_ws/start_follow.sh motion_enabled:=true
+git clone https://github.com/Jasper9981/Touch-AUBO-SharedControl.git
+cd Touch-AUBO-SharedControl
+cp config/local.env.example config/local.env
+# 编辑 config/local.env，填写本机 AUBO_MODEL_ROOT 和 AUBO_SDK_ROOT
+./scripts/build.sh          # 默认构建真实 Touch + 仿真从臂
+./scripts/build.sh --real   # 同时构建真机 SDK 节点
 ```
 
-先松键，再按住 Touch 按键 1。当前连续模式位移比例 1.0、会话半径 10 cm，关节速度上限 0.08 rad/s、加速度上限 0.15 rad/s²。用户已确认跟随效果良好；软件停止延迟未定量测量。ROS master 为 `11312`。
+没有 OpenHaptics 的开发环境可用 `./scripts/build.sh --mock-only`，启动时指定 `master:=mock`。详细依赖与构建选项见 [安装说明](docs/setup.md)。
 
-程序保留控制柜已有工具负载和 TCP 设置，不自动上电、不清除报警。夹爪和六维力传感器功能未接入，模型未包含其附件碰撞几何。松键或输入超时会阻止新命令并请求停止；通信停止不能替代示教器急停。
-
-旧分段模式可用于回退：
+## 真实主手 → 仿真从臂
 
 ```bash
-/home/lu/aubo_real_ws/start_follow.sh control_mode:=segmented motion_enabled:=true
+./scripts/sim.sh
 ```
 
-两种项目不要同时采集同一台 Touch；真机模式不要与其他机械臂运动驱动同时运行。
+先松开按键，再按住 Touch 按键 1 移动。使用端口 `11311`，从臂位置连续跟随，末端保持会话开始时的姿态。详见 [仿真说明](docs/simulation.md)。
 
-## 依赖、构建与离线检查
-
-环境为 Ubuntu / ROS Noetic / MoveIt / OpenHaptics 与本机原 AUBO SDK。此仓库仅含源码、配置、启动脚本和测试，不含 SDK 动态库、机器人网格、构建产物、运行日志或采集数据。
-
-脚本仍使用本机路径 `/home/lu`；迁移电脑时需调整路径，并准备原 AUBO 模型资源及 SDK。真机工程复用仿真工程中的 Touch 消息、采集程序与伺服数学函数，因此先构建仿真工程：
+## 真实主手 → 真实从臂
 
 ```bash
-source /opt/ros/noetic/setup.bash
-cd /home/lu/master_slave_ws
-catkin_make -DPYTHON_EXECUTABLE=/usr/bin/python3 -DCMAKE_BUILD_TYPE=Release -j2
-source devel/setup.bash
-cd /home/lu/aubo_real_ws
-catkin_make -DPYTHON_EXECUTABLE=/usr/bin/python3 -DCMAKE_BUILD_TYPE=Release -j2
+./scripts/check_connection.sh
+./scripts/real_monitor.sh                 # 只读真实反馈
+./scripts/real_follow.sh                  # 默认目标预览，不发送运动
 ```
 
-离线检查入口：
+确认反馈与目标方向后，退出预览，再显式允许运动：
 
 ```bash
-/home/lu/master_slave_ws/test_servo.sh
-/home/lu/aubo_real_ws/devel/lib/aubo_real_monitor/test_command_gate
-/home/lu/aubo_real_ws/test_continuous.sh
+./scripts/real_follow.sh motion_enabled:=true
 ```
 
-完整参数、接口、模型范围与网络排查见两个项目各自的 README。离线测试不能代替实际硬件验收。
+默认机器人 `192.168.10.2:8899`，ROS 端口 `11312`。真机连续模式位移比例 1.0、目标会话半径 10 cm，关节速度 0.08 rad/s、加速度 0.15 rad/s²。程序不自动上电、不清除报警、不修改已有工具负载和 TCP。软件停止不能替代示教器急停。详见 [真机说明](docs/real_robot.md)。
 
-## 源码同步
-
-本仓库是原始工作空间的源码快照，不替代正在运行的工作空间。`.workspace-sources.json` 列出同步文件；`tools/sync_workspace.py` 只同步上述两个项目。
+## 验证
 
 ```bash
-python3 tools/sync_workspace.py
-python3 tools/sync_workspace.py --check
+./scripts/check.sh           # Python 语法、映射单元测试、XML、shell 语法与路径约束
+./scripts/test.sh            # 构建后的 ROS 消息保护与模型伺服离线测试
+./scripts/test.sh --real     # 再检查真机发送门控与连续发送策略
 ```
 
-远程仓库：[Jasper9981/Touch-AUBO-SharedControl](https://github.com/Jasper9981/Touch-AUBO-SharedControl)。`tools/publish.sh` 使用普通 Git 推送，不强制覆盖远程历史。
+CI 仅运行不依赖 ROS、硬件和专有 SDK 的基础检查；完整编译和模型测试在配齐依赖的本机执行。此次工程整理在新目录完成编译与离线回归；重构后的 GUI 和硬件入口未重新做端到端验收。验证范围见 [接口与验证](docs/architecture.md)。
