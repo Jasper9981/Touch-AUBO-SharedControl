@@ -1,0 +1,1 @@
+{"validation_base_seed":300000,"scenes_per_experiment":10,"grid":[0.25,0.5,0.75,1.0],"selection":"maximize mean success over validation experiments 2 and 3; ties choose smaller autonomous weight","test_base_seed":700000,"note":"Selection uses validation data only; all test results remain development results because they have been inspected."}

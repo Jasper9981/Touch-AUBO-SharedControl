@@ -1,0 +1,39 @@
+{
+  "d3629006aeba684f1ed5d174b082e03fe933a267b01b9f62f5b0035ee517dbfa": {
+    "original_path": "python/environment.py",
+    "snapshot": "source/environment.py"
+  },
+  "c102773de637699fd37f6b7827813ea0fd14fa43627dd6ee27a8d705ffb9b1db": {
+    "original_path": "python/sac.py",
+    "snapshot": "source/sac.py"
+  },
+  "82c6fabfba9db65e1f06a4a5a7d2c3ef904188f204dd0ce8f1cc9a5e5b2ad070": {
+    "original_path": "python/settings.py",
+    "snapshot": "source/settings.py"
+  },
+  "981ca554eb15783cb0cb4c30e5a8f2e53e09ba16bfc40ce80393d073c710a6ca": {
+    "original_path": "python/train.py",
+    "snapshot": "source/train.py"
+  },
+  "662f2fe723c0a5126a0fe078e2bf1cee227cb15cd655fc150600a81c65625da5": {
+    "original_path": "src/touch_aubo_shared/src/offline_env.cpp",
+    "snapshot": "source/offline_env.cpp"
+  },
+  "88a21303de1c705e7cc0f8abd8efea3b7e1dc30256d4090b6097d22871e2f108": {
+    "original_path": "src/touch_aubo_shared/include/touch_aubo_shared/control.h",
+    "snapshot": "source/control.h"
+  },
+  "ac52b0739ef4ed557a6887bc3035172b106964142887cb4a3f52cb9ef13e390b": {
+    "original_path": "devel/lib/libshared_env.so",
+    "current_dependency": "devel/lib/libshared_env.so",
+    "note": "binary/dependency checked locally, not redistributed in source snapshot"
+  },
+  "4f7aa06266ae7c311db383ff0e273bcd825dcbaf3f6cb474b6653c7fc775274d": {
+    "original_path": "models/aubo_i5.urdf",
+    "snapshot": "source/aubo_i5.urdf"
+  },
+  "9601fe713379698bb77fb02a86c61be4caec51b766e6fd126d42661977129827": {
+    "original_path": "src/omni_description/urdf/omni.urdf",
+    "snapshot": "source/omni.urdf"
+  }
+}

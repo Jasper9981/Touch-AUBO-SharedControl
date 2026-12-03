@@ -34,3 +34,8 @@ credentials*
 /config/local.env
 /src/CMakeLists.txt
 /catkin_generated/
+
+/shared_control_ws/results/
+/shared_control_ws/configs/local.env
+/shared_control_ws/src/CMakeLists.txt
+/shared_control_ws/.original-hashes.json

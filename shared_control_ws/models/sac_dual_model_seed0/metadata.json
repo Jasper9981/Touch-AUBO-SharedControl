@@ -1,0 +1,12 @@
+{
+  "steps": 10000,
+  "seed": 0,
+  "output": "models/sac_dual_model_seed0",
+  "ablation": "none",
+  "status": "trained_unvalidated",
+  "observation_version": "TOUCH_SAC_V1",
+  "algorithm": "SAC",
+  "training_human": "synthetic_ramp_via_Omni_URDF_FK_IK",
+  "model": "AUBO-i5 MoveIt kinematics, discrete whole-arm collision checks",
+  "episodes": 148
+}

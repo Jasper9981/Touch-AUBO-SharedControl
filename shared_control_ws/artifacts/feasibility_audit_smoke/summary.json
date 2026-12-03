@@ -1,0 +1,20 @@
+{
+  "summary": [
+    {
+      "experiment": 2,
+      "scenes": 2,
+      "goal_tracking_without_world_success": 2,
+      "any_constant_weight_success": 2,
+      "privileged_short_horizon_success": 2,
+      "constructed_waypoint_success": 2,
+      "nearby_branch_goal_collision": 0
+    }
+  ],
+  "source_scenes_sha256": "aff808fe7df36ec631fc6f88e511b0739647e243497cfaaf605abf237268738b",
+  "limitations": [
+    "Finite search failure is not proof of infeasibility.",
+    "Nearby-branch goal collision is not a proof that all IK branches collide.",
+    "Short horizon search knows future commands and is not deployable or an optimal upper bound.",
+    "Constructed waypoints certify only the modeled robot and sampled geometry, not Omni reachability or physical safety."
+  ]
+}

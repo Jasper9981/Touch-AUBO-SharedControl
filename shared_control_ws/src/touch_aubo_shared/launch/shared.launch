@@ -1,0 +1,48 @@
+<launch>
+  <arg name="master" default="panel" doc="panel, interactive, scripted, or replay"/>
+  <arg name="record_file" default=""/>
+  <arg name="input_file" default=""/>
+  <arg name="pattern" default="straight"/>
+  <arg name="rviz" default="true"/>
+  <arg name="method" default="rule"/>
+  <arg name="scenario" default="single"/>
+  <arg name="scene_seed" default="-1" doc="-1: new layout; nonnegative: reproducible layout"/>
+  <arg name="policy" default=""/>
+  <arg name="fixed_weight" default="0.5"/>
+  <arg name="log_file" default=""/>
+  <param name="robot_description" command="$(find xacro)/xacro $(find aubo_gazebo)/urdf/aubo_i5.xacro"/>
+  <param name="robot_description_semantic" textfile="$(find touch_aubo_shared)/config/aubo_i5.srdf"/>
+  <!-- 只作为仿真隔离声明；不启动 move_group 或任何实机驱动。 -->
+  <param name="/move_group/moveit_controller_manager" value="moveit_fake_controller_manager/MoveItFakeControllerManager"/>
+  <!-- 全仿真输入，不启动 Touch 或任何 USB 采集进程。 -->
+  <node if="$(eval arg('master') == 'scripted')" pkg="touch_aubo_shared" type="virtual_master.py" name="virtual_master" output="screen" required="true">
+    <param name="pattern" value="$(arg pattern)"/>
+  </node>
+  <node if="$(eval arg('master') == 'panel')" pkg="touch_aubo_shared" type="panel_master.py" name="panel_master" output="screen" required="true"/>
+  <node if="$(eval arg('master') == 'replay')" pkg="touch_aubo_shared" type="input_trace.py" name="replay_master" output="screen" required="true">
+    <param name="mode" value="replay"/><param name="file" value="$(arg input_file)"/>
+  </node>
+  <node if="$(eval arg('master') == 'interactive')" pkg="touch_aubo_shared" type="interactive_master.py" name="interactive_master" output="screen" required="true"/>
+  <node if="$(eval arg('record_file') != '')" pkg="touch_aubo_shared" type="input_trace.py" name="input_recorder" output="screen">
+    <param name="mode" value="record"/><param name="file" value="$(arg record_file)"/>
+  </node>
+  <node pkg="touch_aubo_shared" type="shared_servo" name="shared_servo" output="screen" required="true">
+    <rosparam command="load" file="$(find touch_aubo_shared)/config/teleop.yaml"/>
+    <!-- 仅多球长距离任务扩大输入尺度及半径，不提高运动速度。 -->
+    <param name="mapping/scale" value="$(eval 2.5 if arg('scenario') == 'multi' else 1.5)" type="double"/>
+    <param name="mapping/radius" value="$(eval 0.45 if arg('scenario') == 'multi' else 0.25)" type="double"/>
+    <param name="simulation_only" value="true"/>
+    <param name="scene_seed" value="$(arg scene_seed)" type="int"/>
+    <param name="method" value="$(arg method)"/><param name="scenario" value="$(arg scenario)"/>
+    <param name="policy" value="$(arg policy)"/><param name="fixed_weight" value="$(arg fixed_weight)"/>
+    <param name="log_file" value="$(arg log_file)"/>
+  </node>
+  <group ns="virtual_master_model">
+    <param name="robot_description" textfile="$(find touch_aubo_shared)/config/virtual_touch.urdf"/>
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_publisher">
+      <remap from="joint_states" to="/shared/master_joint_states"/>
+    </node>
+  </group>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="shared_state_publisher"><param name="publish_frequency" value="100"/></node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="shared_rviz" args="-d $(find touch_aubo_shared)/config/shared.rviz"/>
+</launch>

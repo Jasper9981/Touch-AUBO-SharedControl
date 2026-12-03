@@ -1,0 +1,88 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Axes
+      Name: World XYZ - right forward up
+      Enabled: true
+      Reference Frame: world
+      Length: 0.25
+      Radius: 0.008
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Alpha: 0.4
+      Reference Frame: world
+    - Class: rviz/RobotModel
+      Name: Live AUBO
+      Enabled: true
+      Robot Description: robot_description
+      TF Prefix: ""
+      Alpha: 1
+      Visual Enabled: true
+      Collision Enabled: false
+      Update Interval: 0
+    - Class: rviz/RobotModel
+      Name: Virtual Touch
+      Enabled: true
+      Robot Description: /virtual_master_model/robot_description
+      TF Prefix: ""
+      Alpha: 1
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz/Axes
+      Name: Tool actual axes
+      Enabled: true
+      Reference Frame: wrist3_Link
+      Length: 0.12
+      Radius: 0.008
+    - Class: rviz/Pose
+      Name: Target pose
+      Enabled: true
+      Topic: /teleop/target
+      Shape: Axes
+      Axes Length: 0.08
+      Axes Radius: 0.003
+    - Class: rviz/InteractiveMarkers
+      Name: Drag virtual master
+      Enabled: true
+      Update Topic: /shared_master/update
+      Show Axes: true
+      Show Descriptions: true
+      Show Visual Aids: true
+    - Class: rviz/MarkerArray
+      Name: Human and autonomous evidence
+      Enabled: true
+      Marker Topic: /shared/evidence
+      Queue Size: 10
+    - Class: rviz/MarkerArray
+      Name: Shared obstacles
+      Enabled: true
+      Marker Topic: /shared/obstacles
+      Queue Size: 10
+  Enabled: true
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 60
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 1.6
+      Focal Point: {X: 0.15, Y: 0.15, Z: 0.6}
+      Pitch: 0.35
+      Yaw: -1.5707963267948966
+      Target Frame: world
+Window Geometry:
+  Width: 1280
+  Height: 800

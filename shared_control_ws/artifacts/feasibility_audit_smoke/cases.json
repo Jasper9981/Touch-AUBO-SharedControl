@@ -1,0 +1,136 @@
+[
+  {
+    "experiment": 2,
+    "seed": 900000,
+    "goal_tracking_without_world_success": true,
+    "goal_position_residual": 0.0018820385651157952,
+    "goal_orientation_residual": 0.00027708337607151867,
+    "goal_without_world_reason": "none",
+    "nearby_branch_goal_contacts": "clear",
+    "constant_trials": [
+      {
+        "success": false,
+        "steps": 28,
+        "reason": "collision|obs0/wrist3_Link",
+        "error": 0.1727666328416345,
+        "max_orientation_error": 4.5467570443439755e-05,
+        "weight": 0
+      },
+      {
+        "success": false,
+        "steps": 31,
+        "reason": "collision|obs0/wrist3_Link",
+        "error": 0.16993531597352846,
+        "max_orientation_error": 4.4016820797252336e-05,
+        "weight": 0.25
+      },
+      {
+        "success": false,
+        "steps": 37,
+        "reason": "collision|obs0/wrist3_Link",
+        "error": 0.16146703515230235,
+        "max_orientation_error": 0.0013617520016142284,
+        "weight": 0.5
+      },
+      {
+        "success": true,
+        "steps": 72,
+        "reason": "none",
+        "error": 0.014316363111479933,
+        "max_orientation_error": 0.011396525124195703,
+        "weight": 0.75
+      },
+      {
+        "success": true,
+        "steps": 93,
+        "reason": "none",
+        "error": 0.014794247311225342,
+        "max_orientation_error": 0.05251600475625039,
+        "weight": 1.0
+      }
+    ],
+    "any_constant_weight_success": true,
+    "privileged_short_horizon_success": true,
+    "privileged_short_horizon_reason": "success",
+    "constructed_waypoint_success": true,
+    "constructed_path": [
+      {
+        "intermediate": [
+          -0.5142236866238828,
+          -0.011263596719512409,
+          1.0181475475660386
+        ],
+        "amplitude": 0.08,
+        "max_orientation_error": 0.02460929793178112,
+        "goal_residual": 0.007004622128531689
+      }
+    ]
+  },
+  {
+    "experiment": 2,
+    "seed": 900001,
+    "goal_tracking_without_world_success": true,
+    "goal_position_residual": 0.0017961849336567638,
+    "goal_orientation_residual": 0.0008581471083858165,
+    "goal_without_world_reason": "none",
+    "nearby_branch_goal_contacts": "clear",
+    "constant_trials": [
+      {
+        "success": false,
+        "steps": 30,
+        "reason": "collision|obs0/wrist3_Link",
+        "error": 0.1577041400746095,
+        "max_orientation_error": 5.7107628319937794e-05,
+        "weight": 0
+      },
+      {
+        "success": false,
+        "steps": 34,
+        "reason": "collision|obs0/wrist3_Link",
+        "error": 0.1536040434022282,
+        "max_orientation_error": 5.2753879913745004e-05,
+        "weight": 0.25
+      },
+      {
+        "success": false,
+        "steps": 52,
+        "reason": "collision|obs0/wrist3_Link",
+        "error": 0.09662664499574056,
+        "max_orientation_error": 0.00043397718716069227,
+        "weight": 0.5
+      },
+      {
+        "success": true,
+        "steps": 71,
+        "reason": "none",
+        "error": 0.014938371314461973,
+        "max_orientation_error": 0.002320481946034885,
+        "weight": 0.75
+      },
+      {
+        "success": true,
+        "steps": 71,
+        "reason": "none",
+        "error": 0.009397364552532735,
+        "max_orientation_error": 0.017528354102309046,
+        "weight": 1.0
+      }
+    ],
+    "any_constant_weight_success": true,
+    "privileged_short_horizon_success": true,
+    "privileged_short_horizon_reason": "success",
+    "constructed_waypoint_success": true,
+    "constructed_path": [
+      {
+        "intermediate": [
+          -0.46236387340487484,
+          -0.01508551838354244,
+          1.006294719151074
+        ],
+        "amplitude": 0.08,
+        "max_orientation_error": 0.056369911774634365,
+        "goal_residual": 0.007932656773657972
+      }
+    ]
+  }
+]

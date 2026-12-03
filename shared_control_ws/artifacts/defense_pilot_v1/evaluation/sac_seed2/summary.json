@@ -1,0 +1,41 @@
+[
+  {
+    "experiment": 1,
+    "method": "sac",
+    "episodes": 20,
+    "success_rate": 1.0,
+    "blocked_rate": 0.0,
+    "timeout_rate": 0.0,
+    "mean_error": 0.013962618457677428,
+    "mean_time": 1.4720000000000004,
+    "mean_alpha": 0.4312901996997505,
+    "tracking_rmse": 0.02204607385719434,
+    "correction_integral": 9.129290727109086e-19
+  },
+  {
+    "experiment": 2,
+    "method": "sac",
+    "episodes": 20,
+    "success_rate": 0.55,
+    "blocked_rate": 0.45,
+    "timeout_rate": 0.0,
+    "mean_error": 0.07996910900245968,
+    "mean_time": 1.3339999999999999,
+    "mean_alpha": 0.7671425544537362,
+    "tracking_rmse": 0.06265736081703732,
+    "correction_integral": 0.4960710759448011
+  },
+  {
+    "experiment": 3,
+    "method": "sac",
+    "episodes": 20,
+    "success_rate": 0.15,
+    "blocked_rate": 0.85,
+    "timeout_rate": 0.0,
+    "mean_error": 0.14286961649428565,
+    "mean_time": 0.9239999999999998,
+    "mean_alpha": 0.4930291880945232,
+    "tracking_rmse": 0.048589087606483575,
+    "correction_integral": 0.3965712535976543
+  }
+]

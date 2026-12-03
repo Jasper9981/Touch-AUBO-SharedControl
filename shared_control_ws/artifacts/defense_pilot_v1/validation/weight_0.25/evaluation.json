@@ -1,0 +1,19 @@
+{
+  "episodes": 10,
+  "seed": 300000,
+  "methods": [
+    "fixed"
+  ],
+  "fixed_weight": 0.25,
+  "policy": null,
+  "policy_sha256": null,
+  "policy_training_seed": null,
+  "save_traces": false,
+  "purpose": "development comparison; not a final independent thesis test",
+  "success_rule": "within 0.015 m of goal after 1.4 s and no guarded stop",
+  "source_sha256": {
+    "python/environment.py": "d3629006aeba684f1ed5d174b082e03fe933a267b01b9f62f5b0035ee517dbfa",
+    "python/evaluate.py": "8dee2d436a3d706e343fa535d5a405817a45bfe93c6a49da828b443f66e634d4",
+    "devel/lib/libshared_env.so": "ac52b0739ef4ed557a6887bc3035172b106964142887cb4a3f52cb9ef13e390b"
+  }
+}

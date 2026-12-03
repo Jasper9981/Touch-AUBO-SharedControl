@@ -1,0 +1,19 @@
+# 预先固定的开发性实验协议；不挑选测试种子，也不因结果不好删除失败回合。
+name: defense_pilot_v1
+training_seeds: [0, 1, 2]
+training_steps_per_seed: 20000
+evaluation_base_seed: 700000
+evaluation_scenes_per_experiment: 20
+experiments:
+  - {id: 1, scenario: none, goal: 人工意图保持}
+  - {id: 2, scenario: single, goal: 基本共享避障}
+  - {id: 3, scenario: unseen, goal: 未见多障碍与变化指令}
+baselines: [manual, fixed, rule]
+fixed_weight: 0.5
+success_position_tolerance_m: 0.015
+max_episode_seconds: 8.0
+purpose: 开发性仿真材料，不是已完成的论文有效性验证
+validation_base_seed: 300000
+validation_scenes_per_experiment: 10
+fixed_weight_grid: [0.25, 0.5, 0.75, 1.0]
+fixed_weight_selection: 验证实验二和三平均成功率最高，平手选较小自主比例

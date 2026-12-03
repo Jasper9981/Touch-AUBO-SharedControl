@@ -1,0 +1,31 @@
+test_arbitration_changes_path_not_just_stopping (__main__.SharedTests) ... [WARN] [1796228062.235486252]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[WARN] [1796228062.728102802]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+ok
+test_cpp_export_matches_pytorch (__main__.SharedTests) ... [WARN] [1796228063.338009836]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+ok
+test_master_model_fk_drives_virtual_input_within_limits (__main__.SharedTests) ... ok
+test_no_obstacle_does_not_change_manual_command (__main__.SharedTests) ... [WARN] [1796228063.842554253]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+ok
+test_original_projects_unchanged (__main__.SharedTests) ... ok
+test_sac_update_and_bad_model_fail_explicitly (__main__.SharedTests) ... [WARN] [1796228065.043305570]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+ok
+test_same_aubo_semantics (__main__.SharedTests) ... ok
+test_scenes_are_paired_and_actions_are_bounded (__main__.SharedTests) ... [WARN] [1796228065.459720928]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.686s
+
+OK
+[INFO] [1796228062.235461488]: Loading robot model 'aubo_i5'...
+[INFO] [1796228062.235471642]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796228062.728087265]: Loading robot model 'aubo_i5'...
+[INFO] [1796228062.728093758]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796228063.337988940]: Loading robot model 'aubo_i5'...
+[INFO] [1796228063.337997178]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796228063.842538272]: Loading robot model 'aubo_i5'...
+[INFO] [1796228063.842544954]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796228065.043290101]: Loading robot model 'aubo_i5'...
+[INFO] [1796228065.043296788]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796228065.459705440]: Loading robot model 'aubo_i5'...
+[INFO] [1796228065.459712017]: No root/virtual joint specified in SRDF. Assuming fixed joint

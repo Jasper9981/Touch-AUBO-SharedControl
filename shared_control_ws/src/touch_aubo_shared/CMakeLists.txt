@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(touch_aubo_shared)
+find_package(catkin REQUIRED COMPONENTS roscpp sensor_msgs std_msgs geometry_msgs visualization_msgs touch_aubo_teleop moveit_core moveit_ros_planning moveit_msgs)
+catkin_package()
+include_directories(include ${catkin_INCLUDE_DIRS})
+add_executable(shared_servo src/shared_servo.cpp)
+target_compile_features(shared_servo PRIVATE cxx_std_14)
+add_dependencies(shared_servo ${catkin_EXPORTED_TARGETS})
+target_link_libraries(shared_servo ${catkin_LIBRARIES})
+add_library(shared_env SHARED src/offline_env.cpp)
+target_compile_features(shared_env PRIVATE cxx_std_14)
+target_link_libraries(shared_env ${catkin_LIBRARIES})
+install(TARGETS shared_servo shared_env RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION} LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION})
+install(DIRECTORY launch config DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+
+catkin_install_python(PROGRAMS scripts/virtual_master.py scripts/interactive_master.py scripts/panel_master.py scripts/input_trace.py scripts/master_model.py scripts/control_axes.py DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+
+# Offline research audit only; does not replace the validated simulation controller.
+add_library(shared_feasibility SHARED src/feasibility_backend.cpp)
+target_compile_features(shared_feasibility PRIVATE cxx_std_14)
+target_link_libraries(shared_feasibility ${catkin_LIBRARIES})
+
+if(CATKIN_ENABLE_TESTING)
+  add_executable(test_online_scene test/test_online_scene.cpp)
+  target_compile_features(test_online_scene PRIVATE cxx_std_14)
+  add_test(NAME online_scene_geometry COMMAND test_online_scene)
+endif()

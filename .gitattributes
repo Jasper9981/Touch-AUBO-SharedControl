@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.sh text eol=lf
 *.py text eol=lf
+
+# Historical research evidence must retain exact bytes for hash validation.
+/shared_control_ws/artifacts/** -text

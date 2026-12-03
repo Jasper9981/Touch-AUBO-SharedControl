@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/base_link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/shoulder_Link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/upperArm_Link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/foreArm_Link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist1_Link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist2_Link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist3_Link.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_description/meshes/aubo_i5/collision/pedestal.STL",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/base.stl",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/torso.stl",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/upper_arm.stl",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/lower_arm.stl",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/wrist.stl",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/tip.stl",
+    "render_stride": 1
+  },
+  {
+    "path": "/home/lu/shared_control_ws/src/omni_description/meshes/pen.stl",
+    "render_stride": 1
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "scores": [
+    {
+      "weight": 0.25,
+      "score": 0.0
+    },
+    {
+      "weight": 0.5,
+      "score": 0.05
+    },
+    {
+      "weight": 0.75,
+      "score": 0.25
+    },
+    {
+      "weight": 1.0,
+      "score": 0.35
+    }
+  ],
+  "selected_weight": 1.0,
+  "selection": "mean validation success over experiments 2+3; smaller weight breaks ties"
+}

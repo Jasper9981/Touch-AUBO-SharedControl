@@ -1,0 +1,38 @@
+{
+  "steps": 20000,
+  "seed": 1,
+  "output": "artifacts/defense_pilot_v1/training/seed1",
+  "ablation": "none",
+  "status": "trained_unvalidated",
+  "observation_version": "TOUCH_SAC_V1",
+  "hyperparameters": {
+    "observation_size": 44,
+    "hidden_size": 64,
+    "learning_rate": 0.0003,
+    "discount": 0.99,
+    "target_update": 0.005,
+    "batch_size": 128,
+    "replay_capacity": 100000,
+    "warmup_steps": 1000,
+    "initial_log_temperature": -2.0,
+    "target_entropy": -1.0
+  },
+  "python": "3.8.10",
+  "torch": "2.2.2+cu121",
+  "numpy": "1.24.4",
+  "algorithm": "SAC",
+  "training_human": "synthetic_ramp_via_Omni_URDF_FK_IK",
+  "model": "AUBO-i5 MoveIt kinematics, discrete whole-arm collision checks",
+  "source_sha256": {
+    "python/environment.py": "d3629006aeba684f1ed5d174b082e03fe933a267b01b9f62f5b0035ee517dbfa",
+    "python/sac.py": "c102773de637699fd37f6b7827813ea0fd14fa43627dd6ee27a8d705ffb9b1db",
+    "python/settings.py": "82c6fabfba9db65e1f06a4a5a7d2c3ef904188f204dd0ce8f1cc9a5e5b2ad070",
+    "python/train.py": "981ca554eb15783cb0cb4c30e5a8f2e53e09ba16bfc40ce80393d073c710a6ca",
+    "src/touch_aubo_shared/src/offline_env.cpp": "662f2fe723c0a5126a0fe078e2bf1cee227cb15cd655fc150600a81c65625da5",
+    "src/touch_aubo_shared/include/touch_aubo_shared/control.h": "88a21303de1c705e7cc0f8abd8efea3b7e1dc30256d4090b6097d22871e2f108",
+    "devel/lib/libshared_env.so": "ac52b0739ef4ed557a6887bc3035172b106964142887cb4a3f52cb9ef13e390b",
+    "models/aubo_i5.urdf": "4f7aa06266ae7c311db383ff0e273bcd825dcbaf3f6cb474b6653c7fc775274d",
+    "src/omni_description/urdf/omni.urdf": "9601fe713379698bb77fb02a86c61be4caec51b766e6fd126d42661977129827"
+  },
+  "episodes": 297
+}

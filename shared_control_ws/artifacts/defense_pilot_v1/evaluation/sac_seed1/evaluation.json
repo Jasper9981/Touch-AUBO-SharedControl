@@ -1,0 +1,18 @@
+{
+  "episodes": 20,
+  "seed": 700000,
+  "methods": [
+    "sac"
+  ],
+  "policy": "artifacts/defense_pilot_v1/training/seed1/actor.txt",
+  "policy_sha256": "3c3ba1d642cc3f5781cb4140b42bf82570d570bcec6f9d7ef176e4a767f3fc14",
+  "policy_training_seed": 1,
+  "save_traces": true,
+  "purpose": "development comparison; not a final independent thesis test",
+  "success_rule": "within 0.015 m of goal after 1.4 s and no guarded stop",
+  "source_sha256": {
+    "python/environment.py": "d3629006aeba684f1ed5d174b082e03fe933a267b01b9f62f5b0035ee517dbfa",
+    "python/evaluate.py": "07e5ec257638490739d52740a1094521fb39d07d5f640a6cc8e80eb08bace4cc",
+    "devel/lib/libshared_env.so": "ac52b0739ef4ed557a6887bc3035172b106964142887cb4a3f52cb9ef13e390b"
+  }
+}

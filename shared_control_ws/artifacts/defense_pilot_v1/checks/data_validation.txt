@@ -1,0 +1,18 @@
+[WARN] [1796228320.318795295]: Link pedestal_Link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+{
+  "status": "passed",
+  "evaluation_rollouts": 420,
+  "validation_rollouts": 120,
+  "trace_files": 420,
+  "checks": [
+    "finite metrics",
+    "bounded weights",
+    "correction equals mixed minus human",
+    "identical scene geometry and goals",
+    "identical human target prefixes",
+    "three trained actors agree between PyTorch and C++ within 2e-6"
+  ],
+  "scope": "Does not prove continuous collision safety, statistical superiority or human-subject validity."
+}
+[INFO] [1796228320.318772817]: Loading robot model 'aubo_i5'...
+[INFO] [1796228320.318782628]: No root/virtual joint specified in SRDF. Assuming fixed joint

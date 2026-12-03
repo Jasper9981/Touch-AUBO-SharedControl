@@ -1,0 +1,7 @@
+experiment,success_rate_difference,exploratory_95_low,exploratory_95_high,unique_scenes,training_seeds,bootstrap_draws,comparator
+1,0.0,0.0,0.0,20,3,5000,rule
+2,0.05,0.0,0.15,20,3,5000,rule
+3,0.11666666666666667,0.0,0.25,20,3,5000,rule
+1,0.0,0.0,0.0,20,3,5000,fixed_tuned
+2,0.05,0.0,0.15,20,3,5000,fixed_tuned
+3,0.11666666666666667,0.0,0.25,20,3,5000,fixed_tuned

@@ -1,0 +1,20 @@
+{
+  "steps": 10000,
+  "seed": 0,
+  "output": "models/sac_development_seed0",
+  "ablation": "none",
+  "status": "trained_unvalidated",
+  "observation_version": "TOUCH_SAC_V1",
+  "algorithm": "SAC",
+  "training_human": "synthetic_ramp_via_Omni_URDF_FK_IK",
+  "model": "AUBO-i5 MoveIt kinematics, discrete whole-arm collision checks",
+  "source_sha256": {
+    "python/environment.py": "5640d7c973a45ecdad463124415cb612c671b4cf85522c3b7dd4fa2d6e60e763",
+    "python/sac.py": "49db081074a3c375352d09102acdfba7ad3b09f974250cc33f8fb221046dc8d6",
+    "src/touch_aubo_shared/include/touch_aubo_shared/control.h": "88a21303de1c705e7cc0f8abd8efea3b7e1dc30256d4090b6097d22871e2f108",
+    "devel/lib/libshared_env.so": "c33c5e60da36baaa71939a1c82f5693263900116f66ad990da87d87d92360389",
+    "models/aubo_i5.urdf": "4f7aa06266ae7c311db383ff0e273bcd825dcbaf3f6cb474b6653c7fc775274d",
+    "src/omni_description/urdf/omni.urdf": "9601fe713379698bb77fb02a86c61be4caec51b766e6fd126d42661977129827"
+  },
+  "episodes": 149
+}

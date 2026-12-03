@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "path": "/home/lu/aubo_ws/src/aubo_robot/aubo_robot/aubo_gazebo/urdf/aubo_i5.xacro",
+      "sha256": "410059d3296c5f3ff6a649a80c288bbb1e68ee1c2c5013e285401a811b2e575f"
+    },
+    {
+      "path": "/home/lu/aubo_real_ws/src/aubo_real_monitor/config/aubo_i5.srdf",
+      "sha256": "88715729763b4226876f129479f1c893ad3c43e752fcb26eb5fc630057d89b59"
+    },
+    {
+      "path": "/home/lu/\u4e0b\u8f7d/touch_ws-main/src/omni_description/urdf/omni.urdf",
+      "sha256": "9601fe713379698bb77fb02a86c61be4caec51b766e6fd126d42661977129827"
+    }
+  ],
+  "scope": "kinematics; no motor dynamics or attachments; Omni URDF not calibrated against hardware"
+}

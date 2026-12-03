@@ -1,6 +1,6 @@
 # Touch–AUBO Teleoperation
 
-真实 Touch 主手控制 AUBO-i5 的 ROS Noetic 工程，支持仿真从臂与真机从臂。两个运行模式已由用户验证跟随效果；本仓库不包含深度强化学习共享控制实验。
+真实 Touch 主手控制 AUBO-i5 的 ROS Noetic 工程，支持仿真从臂与真机从臂。两个运行模式已由用户验证跟随效果；深度强化学习共享控制全仿真项目位于 `shared_control_ws/`，独立构建与启动。
 
 ## 工程结构
 
@@ -64,3 +64,14 @@ cp config/local.env.example config/local.env
 ```
 
 CI 仅运行不依赖 ROS、硬件和专有 SDK 的基础检查；完整编译和模型测试在配齐依赖的本机执行。此次工程整理在新目录完成编译与离线回归；重构后的 GUI 和硬件入口未重新做端到端验收。验证范围见 [接口与验证](docs/architecture.md)。
+
+## 深度强化学习共享控制（全仿真）
+
+```bash
+./scripts/build.sh --mock-only   # 已构建过根工作空间可跳过
+cd shared_control_ws
+./build.sh
+./start_sim.sh scenario:=multi method:=rule scene_seed:=42
+```
+
+三球大致共线：起点 → 球1/2间中间点1 → 球2/3间中间点2 → 末端终点；全长40 cm。桌面碰撞检查保留。使用 ROS 端口11313，不启动真实硬件。详见 [共享控制说明](shared_control_ws/README.md)和[当前在线实验](shared_control_ws/docs/在线实验操作.md)。历史训练结果与当前在线场景分开说明，不能把旧模型结果视为新场景验证。

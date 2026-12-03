@@ -1,0 +1,23 @@
+[
+  {
+    "figure": "05_fixed_case",
+    "experiment": 2,
+    "scene_seed": 900000,
+    "policy_seed": 0,
+    "rule": "smallest predeclared evaluation scene seed, regardless of outcome"
+  },
+  {
+    "figure": "06_fixed_case",
+    "experiment": 3,
+    "scene_seed": 1000000,
+    "policy_seed": 0,
+    "rule": "smallest predeclared evaluation scene seed, regardless of outcome"
+  },
+  {
+    "figure": "07_single_success_example",
+    "experiment": 2,
+    "scene_seed": 900000,
+    "policy_seed": 0,
+    "rule": "first successful SAC(seed0) scene in numeric order; illustrative case, not aggregate evidence"
+  }
+]
