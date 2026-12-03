@@ -16,7 +16,7 @@ class MappingTests(unittest.TestCase):
         self.m.update((0, 0, 0), self.slave, False)
         self.assertEqual(self.m.update((0.02, 0, 0), self.slave, True), self.slave)
         target = self.m.update((0.024, 0, 0), self.slave, True)
-        self.assertAlmostEqual(target[1], -0.002)
+        self.assertAlmostEqual(target[1], 0.002)
 
     def test_release_reanchors_without_jump(self):
         self.m.update((0, 0, 0), self.slave, False)

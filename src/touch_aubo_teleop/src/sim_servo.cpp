@@ -132,7 +132,7 @@ class SimServo {
     priv_.param("servo/max_joint_acceleration", acceleration_, 6.0);
     priv_.param("servo/max_joint_velocity", joint_speed_, 2.0);
     priv_.param("mapping/axes", axes_, std::vector<int>{2, 0, 1});
-    priv_.param("mapping/signs", signs_, std::vector<int>{-1, -1, 1});
+    priv_.param("mapping/signs", signs_, std::vector<int>{1, 1, 1});
     auto sorted_axes = axes_; std::sort(sorted_axes.begin(), sorted_axes.end());
     if (sorted_axes != std::vector<int>({0, 1, 2}) || signs_.size() != 3 ||
         std::any_of(signs_.begin(), signs_.end(), [](int x){return x != -1 && x != 1;}))

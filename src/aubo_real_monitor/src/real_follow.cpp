@@ -9,6 +9,7 @@
 #include <moveit/planning_scene/planning_scene.h>
 #include <serviceinterface.h>
 #include <aubo_real_monitor/command_gate.h>
+#include <aubo_real_monitor/position_mapping.h>
 #include <aubo_real_monitor/controller_safety_inputs.h>
 #include <aubo_real_monitor/robot_readiness.h>
 #include <chrono>
@@ -38,6 +39,7 @@ class RealFollow {
   double last_stamp_ = -1, scale_, radius_, step_, timeout_, joint_speed_, joint_acceleration_;
   Eigen::Vector3d master_, previous_, master_anchor_, slave_anchor_;
   Eigen::Matrix3d orientation_;
+  std::vector<int> mapping_signs_;
   std::vector<double> goal_;
   Clock::time_point received_ = Clock::now(), sent_ = Clock::now();
   aubo_robot_namespace::RobotState robot_status_ = aubo_robot_namespace::RobotStopped;
@@ -198,9 +200,7 @@ class RealFollow {
       explainNotReady();
       stop("ROBOT_NOT_READY_WAIT_RELEASE"); return;
     }
-    Eigen::Vector3d delta(-scale_*(master_.z()-master_anchor_.z()),
-                          -scale_*(master_.x()-master_anchor_.x()),
-                           scale_*(master_.y()-master_anchor_.y()));
+    Eigen::Vector3d delta=aubo_real::mappedMasterDelta(master_-master_anchor_,scale_,mapping_signs_);
     if (delta.norm() > radius_) delta *= radius_/delta.norm();
     Eigen::Isometry3d target = Eigen::Isometry3d::Identity();
     target.linear() = orientation_; target.translation() = slave_anchor_+delta;
@@ -239,6 +239,8 @@ class RealFollow {
   }
  public:
   RealFollow() {
+    priv_.param("mapping_signs",mapping_signs_,std::vector<int>{1,1,1});
+    if(!aubo_real::validMappingSigns(mapping_signs_))throw std::runtime_error("Invalid mapping_signs");
     priv_.param("motion_enabled", motion_enabled_, false);
     priv_.param("scale", scale_, 0.5); priv_.param("radius", radius_, 0.05);
     priv_.param("step", step_, 0.003); priv_.param("input_timeout", timeout_, 0.2);

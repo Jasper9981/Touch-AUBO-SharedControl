@@ -40,3 +40,7 @@
 旧 SDK 读取 `./config`。launch 使用 `cwd=node`，构建时把 tracelog.properties 与 auborobot.conf 放到可执行目录的 config 子目录，并创建 logfiles。SDK 文件是本地初始化配置，不会自动重置控制柜工具参数。
 
 原设备记录：Teachpendant V4.5.57-a57_b14a446；示教器显示 SDK V2.5.3_fbabcec；Server V4.5.111.fa4ba45-Alpha。示教器显示的 SDK 版本不代表本机链接库版本。
+
+## 方向校正
+
+从臂XYZ仍对应主手ZXY，连续与分段模式统一通过 mapping_signs: [1,1,1] 配置方向。相对旧版本 [-1,-1,1]，左右、前后反转，上下保持不变；速度、比例与限幅不变。先在默认预览确认方向，再启用真机跟随。改变设备安装朝向时可逐轴设置正负号。

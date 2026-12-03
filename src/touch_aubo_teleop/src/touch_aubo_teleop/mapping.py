@@ -11,7 +11,7 @@ def vector(value):
 
 class PositionMapper:
     """按键控制的相对位置映射，包含轴变换、偏移半径和分段步长限制。"""
-    def __init__(self, scale=0.5, axes=(2, 0, 1), signs=(-1, -1, 1),
+    def __init__(self, scale=0.5, axes=(2, 0, 1), signs=(1, 1, 1),
                  radius=0.08, step=0.005, master_jump=0.03):
         if sorted(axes) != [0, 1, 2] or any(s not in (-1, 1) for s in signs):
             raise ValueError('axes must be a permutation; signs must be +/-1')

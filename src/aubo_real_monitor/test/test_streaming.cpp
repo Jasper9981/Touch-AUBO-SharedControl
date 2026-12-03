@@ -1,3 +1,4 @@
+#include <aubo_real_monitor/position_mapping.h>
 #include <gtest/gtest.h>
 #include <aubo_real_monitor/streaming_policy.h>
 #include <aubo_real_monitor/robot_readiness.h>
@@ -107,3 +108,13 @@ TEST(StreamAuboModel, LowSpeedContinuousIntegrationConvergesWithPoseAndCollision
   EXPECT_LT(std::abs(error.angle()),0.01);
 }
 int main(int argc,char**argv) {testing::InitGoogleTest(&argc,argv);return RUN_ALL_TESTS();}
+
+TEST(RealMapping, CorrectHorizontalDirectionsAndPreserveVertical) {
+  const Eigen::Vector3d master_delta(.001,.002,.003);
+  const auto corrected=aubo_real::mappedMasterDelta(master_delta,1.,{1,1,1});
+  const auto previous=aubo_real::mappedMasterDelta(master_delta,1.,{-1,-1,1});
+  EXPECT_DOUBLE_EQ(corrected.x(),.003);EXPECT_DOUBLE_EQ(corrected.y(),.001);EXPECT_DOUBLE_EQ(corrected.z(),.002);
+  EXPECT_DOUBLE_EQ(corrected.x(),-previous.x());EXPECT_DOUBLE_EQ(corrected.y(),-previous.y());EXPECT_DOUBLE_EQ(corrected.z(),previous.z());
+  EXPECT_FALSE(aubo_real::validMappingSigns({1,1}));
+  EXPECT_FALSE(aubo_real::validMappingSigns({1,0,1}));
+}

@@ -13,6 +13,7 @@
 #include <aubo_real_monitor/robot_readiness.h>
 #include <aubo_real_monitor/streaming_policy.h>
 #include <aubo_real_monitor/command_gate.h>
+#include <aubo_real_monitor/position_mapping.h>
 #include <chrono>
 #include <iostream>
 #include <memory>
@@ -47,6 +48,7 @@ class RealServo {
   double stamp_ = -1, scale_, radius_, timeout_, speed_, acceleration_, cart_speed_, gain_, tau_, damping_;
   Eigen::Vector3d master_, previous_master_, master_anchor_, slave_anchor_, filtered_;
   Eigen::Matrix3d orientation_;
+  std::vector<int> mapping_signs_;
   Eigen::VectorXd velocity_, limits_, acceleration_limits_;
   static double elapsed(Clock::time_point time) { return std::chrono::duration<double>(Clock::now()-time).count(); }
 
@@ -173,8 +175,7 @@ class RealServo {
     if (mode_owned_ && robot_state_ == aubo_robot_namespace::RobotPaused) {
       latch("CONTROLLER_PAUSED_WAIT_RELEASE"); return;
     }
-    Eigen::Vector3d delta(-scale_*(master_.z()-master_anchor_.z()),
-                          -scale_*(master_.x()-master_anchor_.x()), scale_*(master_.y()-master_anchor_.y()));
+    Eigen::Vector3d delta=aubo_real::mappedMasterDelta(master_-master_anchor_,scale_,mapping_signs_);
     Eigen::Vector3d target = slave_anchor_+touch_aubo::capped(delta, radius_);
     Eigen::Isometry3d desired = Eigen::Isometry3d::Identity(); desired.translation()=target; desired.linear()=orientation_;
     target_pub_.publish(pose(desired));
@@ -239,6 +240,8 @@ class RealServo {
   }
  public:
   RealServo() {
+    priv_.param("mapping_signs",mapping_signs_,std::vector<int>{1,1,1});
+    if(!aubo_real::validMappingSigns(mapping_signs_))throw std::runtime_error("Invalid mapping_signs");
     priv_.param("motion_enabled", enabled_, false);
     priv_.param("scale", scale_, 1.0); priv_.param("radius", radius_, 0.1); priv_.param("input_timeout", timeout_, 0.2);
     priv_.param("joint_speed", speed_, 0.08); priv_.param("joint_acceleration", acceleration_, 0.15);
