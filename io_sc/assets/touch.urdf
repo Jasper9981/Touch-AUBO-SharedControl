@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!-- 3D Systems Haptics Direct, standard Touch.fbx, SHA256
+     2de0e0f601b8fb8bd2f6c8bb7a93aa77e0e8c93b5c37f48aa61e2b6f675c04af.
+     FBX centimetres to metres: (-x,z,y)/100. RotationPivot frames,
+     base origin on the base underside. Local +axes define rendering
+     coordinates, not raw SDK encoders. Buttons parented to the pen.
+     continuous means uncalibrated limits; no collision or dynamics.
+     Source: edirc98/3DSystemsTouchTests 49e6b06c46f084dc96695e3e7d38248ca72fc665
+     Assets/3DSystems/HapticsDirect/Resources/Models/Touch.fbx -->
+<robot name="geomagic_touch">
+  <link name="base"/>
+  <link name="torso"/>
+  <joint name="Joint0" type="continuous">
+    <parent link="base"/>
+    <child link="torso"/>
+    <origin xyz="0 0 0.152798905969" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="upper_arm"/>
+  <joint name="Joint1" type="continuous">
+    <parent link="torso"/>
+    <child link="upper_arm"/>
+    <origin xyz="-0.0181116070598 -0.000123326302855 0.0144390994683" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  </joint>
+  <link name="lower_arm"/>
+  <joint name="Joint2" type="continuous">
+    <parent link="upper_arm"/>
+    <child link="lower_arm"/>
+    <origin xyz="0.0195620004088 0.133256420493 -0.00681022461504" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  </joint>
+  <link name="wrist"/>
+  <joint name="Joint3" type="continuous">
+    <parent link="lower_arm"/>
+    <child link="wrist"/>
+    <origin xyz="-0.00036856031511 -0.000179939263035 -0.0771512016654" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="tip"/>
+  <joint name="Joint4" type="continuous">
+    <parent link="wrist"/>
+    <child link="tip"/>
+    <origin xyz="-1.39200683407e-05 -0.000149984349264 -0.0561879090965" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  </joint>
+  <link name="stylus"/>
+  <joint name="Joint5" type="continuous">
+    <parent link="tip"/>
+    <child link="stylus"/>
+    <origin xyz="0.00011186577467 0.0230066776276 9.59300959948e-05" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+</robot>
